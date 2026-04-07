@@ -1,6 +1,7 @@
+/* BODY */
 body {
     margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: 'Segoe UI', sans-serif;
     background: radial-gradient(circle at top, #0b1d3a, #000);
     color: white;
     min-height: 100vh;
@@ -10,7 +11,7 @@ body {
     align-items: center;
 }
 
-/* TWINKLING STAR BACKGROUND */
+/* STAR BACKGROUND */
 body::before,
 body::after {
     content: "";
@@ -21,48 +22,28 @@ body::after {
     background-repeat: repeat;
 }
 
-/* STATIC STARS */
 body::before {
     background-image:
-        radial-gradient(2.5px 2.5px at 20px 30px, white, transparent),
-        radial-gradient(2px 2px at 80px 120px, white, transparent),
-        radial-gradient(2.5px 2.5px at 140px 180px, white, transparent),
-        radial-gradient(2px 2px at 200px 60px, white, transparent),
-        radial-gradient(2.5px 2.5px at 260px 220px, white, transparent);
-    background-size: 280px 280px;
-    opacity: 1;
+        radial-gradient(2px 2px at 20px 30px, white, transparent),
+        radial-gradient(2px 2px at 80px 120px, white, transparent);
+    background-size: 250px 250px;
 }
 
-/* TWINKLING STARS */
 body::after {
     background-image:
         radial-gradient(3px 3px at 50px 70px, white, transparent),
-        radial-gradient(2.5px 2.5px at 130px 210px, white, transparent),
-        radial-gradient(3px 3px at 240px 140px, white, transparent),
-        radial-gradient(2.5px 2.5px at 300px 260px, white, transparent);
-    background-size: 320px 320px;
-    animation: twinkle 2.8s infinite ease-in-out;
-    opacity: 1;
+        radial-gradient(2px 2px at 130px 210px, white, transparent);
+    background-size: 300px 300px;
+    animation: twinkle 3s infinite ease-in-out;
 }
 
 @keyframes twinkle {
-    0% {
-        opacity: 0.4;
-    }
-
-    40% {
-        opacity: 1;
-    }
-
-    70% {
-        opacity: 0.6;
-    }
-
-    100% {
-        opacity: 0.9;
-    }
+    0% { opacity: 0.4; }
+    50% { opacity: 1; }
+    100% { opacity: 0.5; }
 }
 
+/* WRAPPER */
 .quiz-wrapper {
     width: 100%;
     display: flex;
@@ -70,87 +51,112 @@ body::after {
     z-index: 2;
 }
 
+/* QUIZ BOX */
 .quiz-box {
-    background: #020c1b;
+    background: rgba(2, 12, 27, 0.85);
+    backdrop-filter: blur(10px);
     width: 800px;
     max-width: 95%;
     padding: 30px;
-    border-radius: 10px;
+    border-radius: 15px;
     text-align: center;
     z-index: 2;
+    box-shadow: 0 0 25px rgba(0,0,0,0.7);
 }
 
-h1 {
-    color: #ffcc00;
-}
-
-.subtitle {
-    margin-bottom: 20px;
-    color: #ccc;
-}
-
-.start-btn {
+/* BUTTONS */
+.start-btn, .submit-btn {
     padding: 12px 25px;
-    background: #ffcc00;
+    background: linear-gradient(45deg, #ffcc00, #ffaa00);
     border: none;
     border-radius: 25px;
     font-weight: bold;
     cursor: pointer;
-    margin-bottom: 20px;
+    transition: 0.3s;
 }
 
-.start-btn:hover {
+.start-btn:hover, .submit-btn:hover {
+    transform: scale(1.05);
     background: #28a539;
 }
 
+/* QUESTIONS */
 .question {
-    margin-bottom: 15px;
+    margin-bottom: 20px;
     text-align: left;
+    animation: fadeSlide 0.5s ease;
 }
 
+@keyframes fadeSlide {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* OPTIONS */
 .question label {
     display: block;
-    margin-left: 10px;
-    margin-top: 4px;
-}
-
-.submit-btn {
-    width: 100%;
-    margin-top: 15px;
-    padding: 12px;
-    background: #ffcc00;
-    border: none;
-    border-radius: 25px;
-    font-weight: bold;
+    padding: 8px;
+    margin: 6px 0;
+    border-radius: 8px;
     cursor: pointer;
+    transition: 0.25s;
 }
 
-.submit-btn:hover {
-    background: #28a539;
+/* Hover effect */
+.question label:hover {
+    background: rgba(255,255,255,0.1);
 }
 
-.result {
-    margin-top: 15px;
-    font-weight: bold;
-    color: #00ff99;
-}
-
+/* CORRECT */
 .correct {
+    background: rgba(0, 255, 153, 0.2);
     color: #00ff99;
+    font-weight: bold;
+    animation: pop 0.4s ease;
+}
+
+/* WRONG */
+.wrong {
+    background: rgba(255, 77, 77, 0.2);
+    color: #ff4d4d;
+    animation: shake 0.4s;
+}
+
+/* SKIPPED (NEW 🔥) */
+.skipped {
+    background: rgba(255, 204, 0, 0.2);
+    color: #ffcc00;
     font-weight: bold;
 }
 
-.wrong {
-    color: #ff4d4d;
+/* ANIMATIONS */
+@keyframes pop {
+    0% { transform: scale(0.9); }
+    100% { transform: scale(1); }
+}
+
+@keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    75% { transform: translateX(3px); }
+}
+
+/* RESULT */
+.result {
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 18px;
 }
 
 /* RESPONSIVE */
 @media (max-width: 600px) {
-    .assessment-box {
-        padding: 20px;
-    }
-
     .quiz-box {
-        width: 100%;
+        padding: 20px;
     }
 }
