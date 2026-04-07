@@ -1,75 +1,74 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { Component } from "react";
 import "../styles/signup.css";
 
-function Signup() {
-  const navigate = useNavigate();
+class Signup extends Component {
+  constructor(props) {
+    super(props);
 
-  const [formData, setFormData] = useState({
-    name: "",
-    dob: "",
-    gender: "",
-    email: "",
-    password: "",
-    confirmPassword: "",
-  });
+    this.state = {
+      formData: {
+        name: "",
+        dob: "",
+        gender: "",
+        email: "",
+        password: "",
+        confirmPassword: "",
+      },
+      message: false,
+    };
+  }
 
-  const [message, setMessage] = useState(false);
-
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
+  handleChange = (e) => {
+    this.setState({
+      formData: {
+        ...this.state.formData,
+        [e.target.name]: e.target.value,
+      },
     });
   };
-  const handleSubmit = (e) => {
+
+  handleSubmit = (e) => {
     e.preventDefault();
 
-    const { name, dob, gender, email, password, confirmPassword } = formData;
+    const { name, dob, gender, email, password, confirmPassword } =
+      this.state.formData;
 
     // Regex patterns
     const nameRegex = /^[A-Za-z\s]{3,}$/;
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const passwordRegex = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&]).{6,}$/;
+    const passwordRegex =
+      /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&]).{6,}$/;
 
-    // Empty check
     if (!name || !dob || !gender || !email || !password || !confirmPassword) {
       alert("Please fill all fields");
       return;
     }
 
-    // Name validation
     if (!nameRegex.test(name)) {
-      alert("Name must contain only letters and be at least 3 characters long");
+      alert("Name must be valid");
       return;
     }
 
-    // Email validation
     if (!emailRegex.test(email)) {
-      alert("Enter a valid email address");
+      alert("Invalid email");
       return;
     }
 
-    // Password validation
     if (!passwordRegex.test(password)) {
-      alert(
-        "Password must have at least 6 characters, including uppercase, lowercase, number, and special character"
-      );
+      alert("Weak password");
       return;
     }
 
-    // Confirm password
     if (password !== confirmPassword) {
       alert("Passwords do not match");
       return;
     }
 
-    // DOB validation (must not be future date)
     const today = new Date();
     const selectedDate = new Date(dob);
 
     if (selectedDate > today) {
-      alert("Date of birth cannot be in the future");
+      alert("DOB cannot be in future");
       return;
     }
 
@@ -80,49 +79,54 @@ function Signup() {
     localStorage.setItem("userEmail", email);
     localStorage.setItem("userPassword", password);
 
-    setMessage(true);
+    this.setState({ message: true });
 
     setTimeout(() => {
-      navigate("/login");
+      window.location.href = "/login"; // 👈 navigation workaround
     }, 1500);
   };
-  return (
-    <main className="page-wrapper">
-      <div className="signup-container">
-        <h1>SolarLearn</h1>
-        <p className="subtitle">Create your account</p>
 
-        <form onSubmit={handleSubmit}>
-          <label>Name</label>
-          <input name="name" value={formData.name} onChange={handleChange} />
+  render() {
+    const { formData, message } = this.state;
 
-          <label>Date of Birth</label>
-          <input type="date" name="dob" value={formData.dob} onChange={handleChange} />
+    return (
+      <main className="page-wrapper">
+        <div className="signup-container">
+          <h1>SolarLearn</h1>
+          <p className="subtitle">Create your account</p>
 
-          <label>Gender</label>
-          <select name="gender" value={formData.gender} onChange={handleChange}>
-            <option value="">Select</option>
-            <option>Male</option>
-            <option>Female</option>
-            <option>Other</option>
-          </select>
+          <form onSubmit={this.handleSubmit}>
+            <label>Name</label>
+            <input name="name" value={formData.name} onChange={this.handleChange} />
 
-          <label>Email</label>
-          <input type="email" name="email" value={formData.email} onChange={handleChange} />
+            <label>Date of Birth</label>
+            <input type="date" name="dob" value={formData.dob} onChange={this.handleChange} />
 
-          <label>Password</label>
-          <input type="password" name="password" value={formData.password} onChange={handleChange} />
+            <label>Gender</label>
+            <select name="gender" value={formData.gender} onChange={this.handleChange}>
+              <option value="">Select</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
 
-          <label>Confirm Password</label>
-          <input type="password" name="confirmPassword" value={formData.confirmPassword} onChange={handleChange} />
+            <label>Email</label>
+            <input type="email" name="email" value={formData.email} onChange={this.handleChange} />
 
-          <button type="submit">Sign Up</button>
-        </form>
+            <label>Password</label>
+            <input type="password" name="password" value={formData.password} onChange={this.handleChange} />
 
-        {message && <p className="signup-message">✅ Account created!</p>}
-      </div>
-    </main>
-  );
+            <label>Confirm Password</label>
+            <input type="password" name="confirmPassword" value={formData.confirmPassword} onChange={this.handleChange} />
+
+            <button type="submit">Sign Up</button>
+          </form>
+
+          {message && <p className="signup-message">✅ Account created!</p>}
+        </div>
+      </main>
+    );
+  }
 }
 
 export default Signup;
