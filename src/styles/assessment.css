@@ -1,0 +1,156 @@
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: radial-gradient(circle at top, #0b1d3a, #000);
+    color: white;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* TWINKLING STAR BACKGROUND */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-repeat: repeat;
+}
+
+/* STATIC STARS */
+body::before {
+    background-image:
+        radial-gradient(2.5px 2.5px at 20px 30px, white, transparent),
+        radial-gradient(2px 2px at 80px 120px, white, transparent),
+        radial-gradient(2.5px 2.5px at 140px 180px, white, transparent),
+        radial-gradient(2px 2px at 200px 60px, white, transparent),
+        radial-gradient(2.5px 2.5px at 260px 220px, white, transparent);
+    background-size: 280px 280px;
+    opacity: 1;
+}
+
+/* TWINKLING STARS */
+body::after {
+    background-image:
+        radial-gradient(3px 3px at 50px 70px, white, transparent),
+        radial-gradient(2.5px 2.5px at 130px 210px, white, transparent),
+        radial-gradient(3px 3px at 240px 140px, white, transparent),
+        radial-gradient(2.5px 2.5px at 300px 260px, white, transparent);
+    background-size: 320px 320px;
+    animation: twinkle 2.8s infinite ease-in-out;
+    opacity: 1;
+}
+
+@keyframes twinkle {
+    0% {
+        opacity: 0.4;
+    }
+
+    40% {
+        opacity: 1;
+    }
+
+    70% {
+        opacity: 0.6;
+    }
+
+    100% {
+        opacity: 0.9;
+    }
+}
+
+.quiz-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    z-index: 2;
+}
+
+.quiz-box {
+    background: #020c1b;
+    width: 800px;
+    max-width: 95%;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    z-index: 2;
+}
+
+h1 {
+    color: #ffcc00;
+}
+
+.subtitle {
+    margin-bottom: 20px;
+    color: #ccc;
+}
+
+.start-btn {
+    padding: 12px 25px;
+    background: #ffcc00;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.start-btn:hover {
+    background: #28a539;
+}
+
+.question {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.question label {
+    display: block;
+    margin-left: 10px;
+    margin-top: 4px;
+}
+
+.submit-btn {
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+    background: #ffcc00;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background: #28a539;
+}
+
+.result {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #00ff99;
+}
+
+.correct {
+    color: #00ff99;
+    font-weight: bold;
+}
+
+.wrong {
+    color: #ff4d4d;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .assessment-box {
+        padding: 20px;
+    }
+
+    .quiz-box {
+        width: 100%;
+    }
+}

@@ -1,0 +1,110 @@
+/* ================= NAVBAR ROOT ================= */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  width: 100%;
+  background: #020c1b;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  opacity: 0.95;
+  box-sizing: border-box;
+}
+
+/* LOGO */
+.header h1 {
+  color: #ffcc00;
+  cursor: pointer;
+}
+
+/* ================= NAV ================= */
+.header #navbar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* NAV ITEMS */
+.header #navbar span {
+  color: #ffffff;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 4px 0;
+  transition: all 0.2s ease;
+}
+
+/* HOVER */
+.header #navbar span:hover {
+  color: #28a539;
+}
+
+/* ACTIVE */
+.header #navbar .active {
+  color: #28a539;
+  border-bottom: 2px solid #ffcc00;
+}
+
+/* ================= PROFILE ================= */
+.header .profile-menu {
+  position: relative;
+  margin-left: 10px;
+}
+
+/* PROFILE ICON */
+.header .profile-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* ================= DROPDOWN ================= */
+.header .profile-dropdown {
+  position: absolute;
+  top: 45px;
+  right: 0;
+  background: #020c1b;
+  border-radius: 10px;
+  padding: 15px;
+  width: 230px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #ffffff;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.6);
+}
+
+/* PROFILE INFO */
+.header .profile-info p {
+  font-size: 14px;
+  color: #e0e0e0;
+}
+
+/* ACTIONS */
+.header .profile-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* BUTTONS */
+.header .profile-actions button,
+.header .profile-dropdown button {
+  padding: 7px;
+  border: none;
+  border-radius: 6px;
+  background: #ffcc00;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* BUTTON HOVER */
+.header .profile-actions button:hover,
+.header .profile-dropdown button:hover {
+  background: #28a539;
+  color: white;
+}

@@ -1,0 +1,149 @@
+.page-wrapper {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.signup-container {
+  background: #020c1b;
+  padding: 30px 35px;
+  border-radius: 10px;
+  width: 360px;
+  max-width: 95%;
+  text-align: center;
+}
+
+.signup-container h1 {
+  color: #ffcc00;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #ccc;
+  margin-bottom: 20px;
+}
+
+/* FORM */
+form {
+  text-align: left;
+}
+
+form label {
+  font-size: 14px;
+  margin-top: 10px;
+  display: block;
+}
+
+form input {
+  width: 100%;
+  padding: 9px;
+  margin-top: 5px;
+  border: none;
+  border-radius: 4px;
+}
+
+/* BUTTON */
+button {
+  width: 100%;
+  margin-top: 18px;
+  padding: 10px;
+  background: #ffcc00;
+  color: black;
+  border: none;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #28a539;
+}
+
+/* LOGIN LINK */
+.login-link {
+  margin-top: 15px;
+  font-size: 14px;
+}.page-wrapper {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.signup-container {
+  background: #020c1b;
+  padding: 30px 35px;
+  border-radius: 10px;
+  width: 360px;
+  max-width: 95%;
+  text-align: center;
+}
+
+.signup-container h1 {
+  color: #ffcc00;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #ccc;
+  margin-bottom: 20px;
+}
+
+/* FORM */
+form {
+  text-align: left;
+}
+
+form label {
+  font-size: 14px;
+  margin-top: 10px;
+  display: block;
+}
+
+form input {
+  width: 100%;
+  padding: 9px;
+  margin-top: 5px;
+  border: none;
+  border-radius: 4px;
+}
+
+/* BUTTON */
+button {
+  width: 100%;
+  margin-top: 18px;
+  padding: 10px;
+  background: #ffcc00;
+  color: black;
+  border: none;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #28a539;
+}
+
+/* LOGIN LINK */
+.login-link {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+/* SUCCESS MESSAGE */
+.signup-message {
+  margin-top: 15px;
+  color: #00ff99;
+  font-weight: bold;
+}
+
+/* SUCCESS MESSAGE */
+.signup-message {
+  margin-top: 15px;
+  color: #00ff99;
+  font-weight: bold;
+}

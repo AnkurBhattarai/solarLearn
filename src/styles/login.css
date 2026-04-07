@@ -1,0 +1,108 @@
+/* PAGE WRAPPER */
+.page-wrapper {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent; /* prevent white bg */
+}
+
+/* LOGIN BOX */
+.login-container {
+  background: #020c1b;
+  padding: 25px 30px;
+  border-radius: 12px;
+  width: 360px;
+  max-width: 95%;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+}
+
+/* TITLE */
+.login-container h1 {
+  color: #ffcc00;
+}
+
+/* SUBTITLE */
+.subtitle {
+  font-size: 14px;
+  color: #bbb;
+  margin-bottom: 16px;
+}
+
+/* FORM */
+form {
+  text-align: left;
+}
+
+/* 🔥 FIX: LABEL VISIBILITY */
+form label {
+  font-size: 13px;
+  margin-top: 10px;
+  display: block;
+  color: #e0e0e0; /* FIXED */
+}
+
+/* 🔥 INPUT FIX */
+form input,
+form select {
+  width: 100%;
+  padding: 9px;
+  margin-top: 5px;
+  border-radius: 6px;
+  border: 1px solid #333;
+  background: #0b1d3a;   /* DARK INPUT */
+  color: white;          /* TEXT VISIBLE */
+}
+
+/* PLACEHOLDER */
+form input::placeholder {
+  color: #aaa;
+}
+
+/* BUTTON */
+button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 10px;
+  background: #ffcc00;
+  color: black;
+  border: none;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #28a539;
+}
+
+/* SIGNUP LINK */
+.sign-up {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #ccc;
+}
+
+/* SUCCESS MESSAGE */
+.login-message {
+  margin-top: 12px;
+  color: #00ff99;
+  font-weight: bold;
+  font-size: 13px;
+}
+/* REDIRECT LINK */
+.redirect {
+  display: block;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #ccc;
+  text-align: center;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.redirect:hover {
+  color: #ffcc00; /* theme highlight */
+  text-decoration: underline;
+}
