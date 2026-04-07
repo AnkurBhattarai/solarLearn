@@ -22,23 +22,58 @@ function Signup() {
       [e.target.name]: e.target.value,
     });
   };
-
   const handleSubmit = (e) => {
     e.preventDefault();
 
     const { name, dob, gender, email, password, confirmPassword } = formData;
 
+    // Regex patterns
+    const nameRegex = /^[A-Za-z\s]{3,}$/;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const passwordRegex = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&]).{6,}$/;
+
+    // Empty check
     if (!name || !dob || !gender || !email || !password || !confirmPassword) {
       alert("Please fill all fields");
       return;
     }
 
+    // Name validation
+    if (!nameRegex.test(name)) {
+      alert("Name must contain only letters and be at least 3 characters long");
+      return;
+    }
+
+    // Email validation
+    if (!emailRegex.test(email)) {
+      alert("Enter a valid email address");
+      return;
+    }
+
+    // Password validation
+    if (!passwordRegex.test(password)) {
+      alert(
+        "Password must have at least 6 characters, including uppercase, lowercase, number, and special character"
+      );
+      return;
+    }
+
+    // Confirm password
     if (password !== confirmPassword) {
       alert("Passwords do not match");
       return;
     }
 
-    // ✅ store ALL user data
+    // DOB validation (must not be future date)
+    const today = new Date();
+    const selectedDate = new Date(dob);
+
+    if (selectedDate > today) {
+      alert("Date of birth cannot be in the future");
+      return;
+    }
+
+    // Store data
     localStorage.setItem("userName", name);
     localStorage.setItem("userDOB", dob);
     localStorage.setItem("userGender", gender);
@@ -51,7 +86,6 @@ function Signup() {
       navigate("/login");
     }, 1500);
   };
-
   return (
     <main className="page-wrapper">
       <div className="signup-container">
