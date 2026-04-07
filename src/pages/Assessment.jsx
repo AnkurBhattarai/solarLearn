@@ -14,8 +14,32 @@ const questionBank = [
   { q: "Star of Solar System?", options: ["Sun", "Moon", "Earth", "Mars"], answer: "Sun" },
 ];
 
+/* ---------- COOKIE HELPERS ---------- */
+function setCookie(name, value, days = 30) {
+  const expires = new Date(Date.now() + days * 864e5).toUTCString();
+  document.cookie = `${name}=${encodeURIComponent(JSON.stringify(value))}; expires=${expires}; path=/`;
+}
+
+function getCookie(name) {
+  const match = document.cookie.split("; ").find((row) => row.startsWith(name + "="));
+  if (!match) return null;
+  try {
+    return JSON.parse(decodeURIComponent(match.split("=")[1]));
+  } catch {
+    return null;
+  }
+}
+
+function deleteCookie(name) {
+  document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/`;
+}
+
 function shuffle(arr) {
   return [...arr].sort(() => Math.random() - 0.5);
+}
+
+function formatDate(date) {
+  return new Date(date).toLocaleString();
 }
 
 function Assessment() {
@@ -25,12 +49,26 @@ function Assessment() {
   const [score, setScore] = useState(0);
   const [skipped, setSkipped] = useState(0);
 
+  const [lastScore, setLastScore] = useState(null);
+  const [history, setHistory] = useState([]);
+  const [showHistory, setShowHistory] = useState(false);
+
+  /* LOAD COOKIES */
+  useEffect(() => {
+    const last = getCookie("quiz_last");
+    const hist = getCookie("quiz_history");
+
+    if (last) setLastScore(last);
+    if (hist) setHistory(hist);
+  }, []);
+
   const startQuiz = () => {
     setQuestions(shuffle(questionBank).slice(0, 10));
     setAnswers({});
     setSubmitted(false);
     setScore(0);
     setSkipped(0);
+    setShowHistory(false);
   };
 
   const handleSelect = (qIndex, option) => {
@@ -52,17 +90,66 @@ function Assessment() {
     setScore(newScore);
     setSkipped(skipCount);
     setSubmitted(true);
+
+    const entry = {
+      score: newScore,
+      skipped: skipCount,
+      total: questions.length,
+      date: new Date().toISOString(),
+    };
+
+    /* SAVE COOKIES */
+    setCookie("quiz_last", entry);
+    setLastScore(entry);
+
+    const prevHistory = getCookie("quiz_history") || [];
+    const updatedHistory = [entry, ...prevHistory].slice(0, 10);
+
+    setCookie("quiz_history", updatedHistory);
+    setHistory(updatedHistory);
+  };
+
+  const clearHistory = () => {
+    deleteCookie("quiz_last");
+    deleteCookie("quiz_history");
+    setLastScore(null);
+    setHistory([]);
   };
 
   return (
     <div className="quiz-wrapper">
       <div className="quiz-box">
         <h1>SolarLearn Assessment</h1>
-        <p className="subtitle">Solar System Quiz</p>
+
+        {/* LAST SCORE */}
+        {lastScore && !submitted && questions.length === 0 && (
+          <div className="last-score">
+            🕐 Last Score: {lastScore.score}/{lastScore.total} ({formatDate(lastScore.date)})
+          </div>
+        )}
 
         <button className="start-btn" onClick={startQuiz}>
           {questions.length ? "🔄 Restart Quiz" : "▶ Start Quiz"}
         </button>
+
+        {/* HISTORY BUTTON */}
+        {history.length > 0 && (
+          <button className="history-btn" onClick={() => setShowHistory(!showHistory)}>
+            📊 History ({history.length})
+          </button>
+        )}
+
+        {/* HISTORY PANEL */}
+        {showHistory && (
+          <div className="history-panel">
+            {history.map((h, i) => (
+              <div key={i}>
+                #{i + 1} → {h.score}/{h.total} | Skipped: {h.skipped} | {formatDate(h.date)}
+              </div>
+            ))}
+            <button onClick={clearHistory}>Clear</button>
+          </div>
+        )}
 
         <form onSubmit={handleSubmit}>
           {questions.map((q, i) => (
@@ -77,16 +164,11 @@ function Assessment() {
                 return (
                   <label
                     key={idx}
-                    className={`
-                      ${isCorrect ? "correct" : ""}
-                      ${isWrong ? "wrong" : ""}
-                      ${isSkipped ? "skipped" : ""}
-                    `}
+                    className={`${isCorrect ? "correct" : ""} ${isWrong ? "wrong" : ""} ${isSkipped ? "skipped" : ""}`}
                   >
                     <input
                       type="radio"
                       name={`q${i}`}
-                      value={opt}
                       checked={answers[i] === opt}
                       onChange={() => handleSelect(i, opt)}
                       disabled={submitted}
@@ -104,7 +186,7 @@ function Assessment() {
 
           {submitted && (
             <p className="result">
-              🟢 Correct: {score} | 🟡 Skipped: {skipped} | 🔴 Wrong: {questions.length - score - skipped}
+              🟢 {score} | 🟡 {skipped} | 🔴 {questions.length - score - skipped}
               <br />
               🎯 Score: {score}/{questions.length}
             </p>
